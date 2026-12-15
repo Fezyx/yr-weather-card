@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any, List, Optional
+from typing import Any, List, Optional
 
 from homeassistant.components.weather import (
     WeatherEntity,
@@ -22,9 +22,7 @@ from homeassistant.const import (
 )
 
 from .const import DOMAIN, ATTRIBUTION
-
-if TYPE_CHECKING:
-    from .coordinator import YrWeatherCoordinator
+from .coordinator import YrWeatherCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 

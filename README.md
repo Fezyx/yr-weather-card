@@ -7,7 +7,7 @@ Vlastní integrace + interaktivní Lovelace karta pro počasí z [yr.no](https:/
 - **Data zdarma** z MET Norway Locationforecast 2.0 API – bez API klíče
 - **Velmi nastavitelné**: rozměry, barvy, jednotky, funkce, jazyk (cs / en / de)
 
-![verze](https://img.shields.io/badge/verze-1.0.2-5b9cf5)
+![verze](https://img.shields.io/badge/verze-1.0.3-5b9cf5)
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "domain": "yr_weather",
   "name": "YR Weather Card",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "config_flow": true,
   "documentation_url": "https://github.com/fezyx/yr-weather-card",
   "issue_tracker": "https://github.com/fezyx/yr-weather-card/issues",
