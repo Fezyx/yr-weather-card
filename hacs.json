@@ -1,0 +1,7 @@
+{
+  "name": "YR Weather Card",
+  "content_in_root": false,
+  "render_readme": true,
+  "domains": ["yr_weather"],
+  "homeassistant": "2024.1.0"
+}

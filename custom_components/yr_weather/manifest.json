@@ -1,0 +1,11 @@
+{
+  "domain": "yr_weather",
+  "name": "YR Weather Card",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation_url": "https://github.com/fezyx/yr-weather-card",
+  "issue_tracker": "https://github.com/fezyx/yr-weather-card/issues",
+  "requirements": [],
+  "codeowners": ["@fezyx"],
+  "iot_class": "cloud_polling"
+}
