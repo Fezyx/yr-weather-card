@@ -9,7 +9,7 @@ DEFAULT_LANGUAGE = "cs"
 DEFAULT_HOURLY_HOURS = 8
 DEFAULT_FORECAST_DAYS = 7
 
-USER_AGENT = "HomeAssistant/2026.12 yr_weather/1.0.0"
+USER_AGENT = "yr-weather-card/1.0 (https://github.com/fezyx/yr-weather-card)"
 
 # Configuration keys
 CONF_LATITUDE = "latitude"

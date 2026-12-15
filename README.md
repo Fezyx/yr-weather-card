@@ -7,7 +7,7 @@ Vlastní integrace + interaktivní Lovelace karta pro počasí z [yr.no](https:/
 - **Data zdarma** z MET Norway Locationforecast 2.0 API – bez API klíče
 - **Velmi nastavitelné**: rozměry, barvy, jednotky, funkce, jazyk (cs / en / de)
 
-![verze](https://img.shields.io/badge/verze-1.0.0-5b9cf5)
+![verze](https://img.shields.io/badge/verze-1.0.1-5b9cf5)
 
 ---
 
@@ -264,7 +264,7 @@ docs/
 - **API**: [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation)
   (`.../complete`), endpoint `lat` + `lon`
 - **Zdarma bez klíče** – podmínkou je identifikovatelný `User-Agent`
-  (`HomeAssistant/2026.12 yr_weather/1.0.0`); MET blokuje neidentifikované klienty
+  (`yr-weather-card/1.0 (https://github.com/fezyx/yr-weather-card)`); MET blokuje neidentifikované klienty
 - **Interval**: výchozí 300 s (5 min), plně v souladu s podmínkami MET
 - **Selhání API** se hlásí jako `UpdateFailed` a entita drží poslední platná data
 
@@ -315,7 +315,7 @@ Pak stačí v konfiguraci karty nastavit `language: fr`.
 - V konzoli prohlížeče (F12) musí být log `YR-WEATHER-CARD 1.0.0`
 
 **Chyby API v logu HA**
-- MET vyžaduje identifikovatelný User-Agent – nepřepisujte `USER_AGENT` v `const.py`
+- MET vyžaduje identifikovatelný User-Agent s kontaktem; v `const.py` je `USER_AGENT` s odkazem na GitHub – neměňte ho na tvar `HomeAssistant/...`, takový UA MET blokuje (403)
 - Zkontrolujte přístup na `api.met.no` z vaší sítě (firewall, DNS)
 
 **Rozbalení nefunguje**

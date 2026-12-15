@@ -45,7 +45,7 @@ The following parameters can be configured:
 | **Longitude** | Your location's longitude (decimal degrees) | Auto from host settings |
 | **Language** | Forecast language (`cs`, `en`, `de`) | `cs` |
 
-> **No API key is required.** yr.no allows free access without a key — the only requirement is a descriptive `User-Agent` header (`HomeAssistant/2026.12 yr_weather/1.0.0`). The integration sets this header automatically.
+> **No API key is required.** yr.no allows free access without a key — the only requirement is a descriptive `User-Agent` header (`yr-weather-card/1.0 (https://github.com/fezyx/yr-weather-card)`). The integration sets this header automatically.
 
 Internal behavior (normally no need to change these; adjustable via YAML import if desired):
 
@@ -201,7 +201,7 @@ www/
 - **API**: [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation)
   (`.../complete`), endpoint with `lat` + `lon` parameters
 - **Free without key** — only requirement is an identifiable `User-Agent`
-  header (`HomeAssistant/2026.12 yr_weather/1.0.0`); MET blocks non-identifiable clients
+  header (`yr-weather-card/1.0 (https://github.com/fezyx/yr-weather-card)`); MET blocks non-identifiable clients
 - **Update interval**: default 300 seconds (5 min), fully compliant with MET conditions
 - **API failures** are reported as `UpdateFailed` and the entity holds the last valid data
 
@@ -254,7 +254,7 @@ Then set `language: fr` in the card configuration.
 - In the browser console (F12), there should be the log `YR-WEATHER-CARD 1.0.0`
 
 **API errors in HA logs**
-- MET requires an identifiable User-Agent — do not modify `USER_AGENT` in `const.py`
+- MET requires an identifiable User-Agent with a contact URL (`USER_AGENT` in `const.py`); it must not start with `HomeAssistant/...` (MET rejects that with 403)
 - Check access to `api.met.no` from your network (firewall, DNS)
 
 **Expansion not working**
