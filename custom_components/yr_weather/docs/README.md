@@ -41,9 +41,11 @@ The following parameters can be configured:
 | Setting | Description | Default |
 |---------|-------------|---------|
 | **Name** | Display name for the entity | `Yr.no Weather` |
-| **Latitude** | Your location's latitude (decimal degrees) | Auto from host settings |
-| **Longitude** | Your location's longitude (decimal degrees) | Auto from host settings |
+| **Location (click the map)** | Map picker – click to choose the coordinates; no manual typing | Auto from host settings |
 | **Language** | Forecast language (`cs`, `en`, `de`) | `cs` |
+
+> Coordinates are stored as `latitude` / `longitude` (same format as before),
+> so legacy YAML imports and existing entries keep working.
 
 > **No API key is required.** yr.no allows free access without a key — the only requirement is a descriptive `User-Agent` header (`yr-weather-card/1.0 (https://github.com/fezyx/yr-weather-card)`). The integration sets this header automatically.
 

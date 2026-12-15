@@ -11,11 +11,15 @@ from homeassistant.components.weather import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntryType
-from homeassistant.helpers.entity import DeviceInfo
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from homeassistant.const import UnitOfTemperature, UnitOfSpeed, UnitOfPressure, UnitOfPrecipitation
+from homeassistant.const import (
+    UnitOfPrecipitationDepth,
+    UnitOfPressure,
+    UnitOfSpeed,
+    UnitOfTemperature,
+)
 
 from .const import DOMAIN, ATTRIBUTION
 
@@ -40,6 +44,9 @@ class YrWeatherEntity(CoordinatorEntity[YrWeatherCoordinator], WeatherEntity):
 
     _attr_has_entity_name = False
     _attr_attribution = ATTRIBUTION
+    _attr_supported_features = (
+        WeatherEntityFeature.FORECAST_DAILY | WeatherEntityFeature.FORECAST_HOURLY
+    )
 
     def __init__(self, coordinator: YrWeatherCoordinator, entry: ConfigEntry) -> None:
         """Initialize the weather entity."""
@@ -47,10 +54,10 @@ class YrWeatherEntity(CoordinatorEntity[YrWeatherCoordinator], WeatherEntity):
         self._entry = entry
         self._attr_name = entry.data.get("name", "Yr.no Weather")
         self._attr_unique_id = f"{DOMAIN}_{entry.entry_id}"
-        self._attr_temperature_unit = UnitOfTemperature.CELSIUS
-        self._attr_wind_speed_unit = UnitOfSpeed.KILOMETERS_PER_HOUR
-        self._attr_pressure_unit = UnitOfPressure.HPA
-        self._attr_precipitation_unit = UnitOfPrecipitation.MILLIMETERS
+        self._attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+        self._attr_native_wind_speed_unit = UnitOfSpeed.KILOMETERS_PER_HOUR
+        self._attr_native_pressure_unit = UnitOfPressure.HPA
+        self._attr_native_precipitation_unit = UnitOfPrecipitationDepth.MILLIMETERS
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=self._attr_name,
@@ -102,11 +109,6 @@ class YrWeatherEntity(CoordinatorEntity[YrWeatherCoordinator], WeatherEntity):
         attrs["wind_speed_kmh"] = round(wind_ms * 3.6, 1) if wind_ms is not None else None
         attrs["symbol_code"] = self.coordinator.data["attributes"].get("symbol_code")
         return attrs
-
-    @property
-    def supported_features(self) -> WeatherEntityFeature:
-        """Return daily + hourly forecast support."""
-        return WeatherEntityFeature.FORECAST_DAILY | WeatherEntityFeature.FORECAST_HOURLY
 
     async def async_forecast_daily(self) -> Optional[List[dict[str, Any]]]:
         """Return the daily forecast."""

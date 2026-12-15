@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "YR Weather Card – location",
+        "description": "Enter a name and pick the location on the map.",
+        "data": {
+          "name": "Name",
+          "location": "Location (click the map)"
+        }
+      }
+    },
+    "error": {
+      "required_name": "Enter a name",
+      "invalid_location": "Invalid location"
+    },
+    "abort": {
+      "already_configured": "This location is already configured"
+    }
+  }
+}

@@ -7,7 +7,7 @@ Vlastní integrace + interaktivní Lovelace karta pro počasí z [yr.no](https:/
 - **Data zdarma** z MET Norway Locationforecast 2.0 API – bez API klíče
 - **Velmi nastavitelné**: rozměry, barvy, jednotky, funkce, jazyk (cs / en / de)
 
-![verze](https://img.shields.io/badge/verze-1.0.1-5b9cf5)
+![verze](https://img.shields.io/badge/verze-1.0.2-5b9cf5)
 
 ---
 
@@ -82,8 +82,10 @@ Integrace se nastavuje přes UI (config flow). Políčka:
 | Políčko | Popis | Výchozí |
 |---------|-------|---------|
 | **Název** | Zobrazovaný název entity a lokality | `Yr.no Weather` |
-| **Zeměpisná šířka** | Latitude ve stupních | podle nastavení HA |
-| **Zeměpisná délka** | Longitude ve stupních | podle nastavení HA |
+| **Poloha (klikni na mapu)** | Mapa – kliknutím vybereš souřadnice; nic se nevypisuje ručně | podle nastavení HA |
+
+> Souřadnice se do formuláře ukládají jako `latitude` / `longitude` (stejný
+> formát jako dřív), takže staré YAML importy i už vytvořené záznamy fungují beze změny.
 
 Interní chování (nastavitelné přes YAML import, běžně netřeba měnit):
 

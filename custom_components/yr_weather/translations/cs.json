@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "YR Weather Card – lokalita",
+        "description": "Zadej název a kliknutím na mapu vyber polohu.",
+        "data": {
+          "name": "Název",
+          "location": "Poloha (klikni na mapu)"
+        }
+      }
+    },
+    "error": {
+      "required_name": "Zadej název",
+      "invalid_location": "Neplatná poloha"
+    },
+    "abort": {
+      "already_configured": "Tato poloha už je nakonfigurovaná"
+    }
+  }
+}
